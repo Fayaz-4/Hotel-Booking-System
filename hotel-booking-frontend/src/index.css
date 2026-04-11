@@ -1,0 +1,91 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1d2a3b;
+  background:
+    radial-gradient(circle at top left, rgba(247, 208, 193, 0.4), transparent 30%),
+    radial-gradient(circle at top right, rgba(196, 226, 244, 0.45), transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 42%, #eef4fa 100%);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: transparent;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.app-shell {
+  position: relative;
+  overflow: clip;
+}
+
+.ambient {
+  position: fixed;
+  inset: auto;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-one {
+  width: 280px;
+  height: 280px;
+  top: 10%;
+  left: -80px;
+  background: rgba(239, 194, 176, 0.28);
+}
+
+.ambient-two {
+  width: 360px;
+  height: 360px;
+  top: 30%;
+  right: -120px;
+  background: rgba(180, 214, 236, 0.3);
+}
+
+.ambient-three {
+  width: 300px;
+  height: 300px;
+  bottom: 8%;
+  left: 40%;
+  background: rgba(214, 226, 237, 0.35);
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.app-navbar {
+  z-index: 1030;
+}
