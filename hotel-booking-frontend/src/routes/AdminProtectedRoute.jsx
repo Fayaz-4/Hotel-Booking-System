@@ -33,6 +33,28 @@ function AdminProtectedRoute({ children }) {
     );
   }
 
+  if (user?.role === "ADMIN" && user?.adminApprovalStatus !== "APPROVED") {
+    return (
+      <div className="auth-page login-page">
+        <div className="container">
+          <div className="glass-card login-combined-card">
+            <div className="login-form-panel p-4 p-md-5">
+              <h2 className="text-center mb-2">Access blocked</h2>
+              <p className="text-center auth-subtitle mb-4">
+                Your account must be approved by the Super Admin before you can enter the admin area.
+              </p>
+              <div className="d-grid">
+                <Link className="btn hero-search-btn" to="/login?mode=admin">
+                  Back to admin login
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return children;
 }
 

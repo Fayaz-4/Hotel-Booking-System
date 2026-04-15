@@ -1,7 +1,5 @@
 package com.example.hotelbooking.service;
 
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -10,6 +8,7 @@ import com.example.hotelbooking.dto.auth.AuthResponse;
 import com.example.hotelbooking.dto.auth.LoginRequest;
 import com.example.hotelbooking.dto.auth.RegisterRequest;
 import com.example.hotelbooking.dto.user.UserProfileResponse;
+import com.example.hotelbooking.entity.AdminApprovalStatus;
 import com.example.hotelbooking.entity.Role;
 import com.example.hotelbooking.entity.User;
 import com.example.hotelbooking.exception.EmailAlreadyExistsException;
@@ -23,17 +22,14 @@ public class SuperAdminAuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
     public SuperAdminAuthService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
-            AuthenticationManager authenticationManager,
             JwtService jwtService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
     }
 
@@ -74,11 +70,12 @@ public class SuperAdminAuthService {
     public AuthResponse loginSuperAdmin(LoginRequest request) {
         String normalizedEmail = normalizeEmail(request.email());
 
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(normalizedEmail, request.password()));
-
         User user = userRepository.findByEmail(normalizedEmail)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new IllegalArgumentException("Invalid email or password");
+        }
 
         if (user.getRole() != Role.SUPER_ADMIN) {
             throw new ForbiddenException("Super admin access required");
@@ -102,11 +99,11 @@ public class SuperAdminAuthService {
                 user.getName(),
                 user.getEmail(),
                 user.getPhone(),
-                user.getRole());
+                user.getRole(),
+                user.getAdminApprovalStatus() == null ? AdminApprovalStatus.APPROVED : user.getAdminApprovalStatus());
     }
 
     private String normalizeEmail(String email) {
         return email == null ? null : email.trim().toLowerCase();
     }
 }
-

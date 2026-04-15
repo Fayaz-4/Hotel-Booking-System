@@ -90,7 +90,7 @@ function AdminRegisterPage() {
 
       await registerRequest(payload);
 
-      setSuccess("Admin registration successful. Please login to continue.");
+      window.alert("Registration successful. Waiting for Super Admin approval.");
 
       setUserData({
         fullName: "",

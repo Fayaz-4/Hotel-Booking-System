@@ -108,6 +108,7 @@ function RegisterPage() {
       await registerRequest(payload);
 
       if (userData.role === "ADMIN") {
+        window.alert("Registration successful. Waiting for Super Admin approval.");
         navigate("/login?mode=admin", { replace: true });
         return;
       }

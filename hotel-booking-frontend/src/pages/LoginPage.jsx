@@ -96,6 +96,7 @@ function LoginPage() {
         login(response.token, response.user);
       }
       const userRole = response?.user?.role;
+      const adminApprovalStatus = response?.user?.adminApprovalStatus;
       if (loginMode === "user" && userRole !== "USER") {
         authStorage.clearToken();
         authStorage.removeUser();
@@ -110,6 +111,20 @@ function LoginPage() {
         setError("This account is not an admin account.");
         return;
       }
+      if (loginMode === "admin" && adminApprovalStatus === "WAITING") {
+        authStorage.clearToken();
+        authStorage.removeUser();
+        login(null, null);
+        setError("Your account is waiting for approval.");
+        return;
+      }
+      if (loginMode === "admin" && adminApprovalStatus === "REJECTED") {
+        authStorage.clearToken();
+        authStorage.removeUser();
+        login(null, null);
+        setError("Your account has been rejected.");
+        return;
+      }
 
       if (loginMode === "admin") {
         navigate("/admin/dashboard", { replace: true });
@@ -120,6 +135,9 @@ function LoginPage() {
       const safeRedirect = redirectParam && redirectParam.startsWith("/") ? redirectParam : null;
       navigate(safeRedirect || location.state?.from?.pathname || "/bookings", { replace: true });
     } catch (err) {
+      if (loginMode === "admin" && err?.message) {
+        window.alert(err.message);
+      }
       setError(err.message || "An error occurred during login.");
     } finally {
       setLoading(false);

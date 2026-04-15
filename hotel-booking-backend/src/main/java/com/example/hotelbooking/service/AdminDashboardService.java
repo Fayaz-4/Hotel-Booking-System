@@ -58,6 +58,11 @@ public class AdminDashboardService {
         LocalDateTime endExclusive = today.plusDays(1).atStartOfDay();
 
         long totalRooms = roomRepository.countByHotelId(hotelId);
+        long bookingsToday = bookingRepository.countBookingsCreatedInRange(
+                hotelId,
+                ACTIVE_BOOKING_STATUSES,
+                startToday,
+                endExclusive);
         long bookedRooms = bookingRepository.countBookedRoomsForDate(hotelId, ACTIVE_BOOKING_STATUSES, today);
         long availableRooms = Math.max(0, totalRooms - bookedRooms);
 
@@ -79,6 +84,7 @@ public class AdminDashboardService {
 
         return new AdminDashboardStatsDto(
                 (int) totalRooms,
+                (int) bookingsToday,
                 (int) bookedRooms,
                 (int) availableRooms,
                 revenueToday,

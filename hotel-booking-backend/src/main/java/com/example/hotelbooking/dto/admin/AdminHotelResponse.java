@@ -15,5 +15,7 @@ public record AdminHotelResponse(
         String amenities,
         boolean isActive,
         Long adminUserId,
+        String adminName,
+        String adminEmail,
         List<String> categories) {
 }

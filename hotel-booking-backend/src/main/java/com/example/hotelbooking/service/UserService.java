@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.hotelbooking.dto.user.UpdateProfileRequest;
 import com.example.hotelbooking.dto.user.UserProfileResponse;
+import com.example.hotelbooking.entity.AdminApprovalStatus;
 import com.example.hotelbooking.entity.User;
 import com.example.hotelbooking.exception.UserNotFoundException;
 import com.example.hotelbooking.repository.UserRepository;
@@ -42,6 +43,7 @@ public class UserService {
                 user.getName(),
                 user.getEmail(),
                 user.getPhone(),
-                user.getRole());
+                user.getRole(),
+                user.getAdminApprovalStatus() == null ? AdminApprovalStatus.APPROVED : user.getAdminApprovalStatus());
     }
 }

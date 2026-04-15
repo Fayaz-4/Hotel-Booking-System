@@ -1,7 +1,5 @@
 package com.example.hotelbooking.service;
 
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +9,7 @@ import com.example.hotelbooking.dto.auth.ForgotPasswordRequest;
 import com.example.hotelbooking.dto.auth.LoginRequest;
 import com.example.hotelbooking.dto.auth.RegisterRequest;
 import com.example.hotelbooking.dto.user.UserProfileResponse;
+import com.example.hotelbooking.entity.AdminApprovalStatus;
 import com.example.hotelbooking.entity.Hotel;
 import com.example.hotelbooking.entity.Role;
 import com.example.hotelbooking.entity.User;
@@ -25,19 +24,16 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final HotelRepository hotelRepository;
 
     public AuthService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
-            AuthenticationManager authenticationManager,
             JwtService jwtService,
             HotelRepository hotelRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.hotelRepository = hotelRepository;
     }
@@ -60,6 +56,9 @@ public class AuthService {
         user.setPhone(request.phoneNumber() == null ? "" : request.phoneNumber());
         user.setRole(resolveRequestedRoleForPublicRegistration(request.role()));
         user.setPasswordHash(passwordEncoder.encode(request.password()));
+        user.setAdminApprovalStatus(user.getRole() == Role.ADMIN
+                ? AdminApprovalStatus.WAITING
+                : AdminApprovalStatus.APPROVED);
 
         User savedUser = userRepository.save(user);
 
@@ -85,11 +84,21 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
         String normalizedEmail = normalizeEmail(request.email());
 
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(normalizedEmail, request.password()));
-
         User user = userRepository.findByEmail(normalizedEmail)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new IllegalArgumentException("Invalid email or password");
+        }
+
+        if (user.getRole() == Role.ADMIN) {
+            if (user.getAdminApprovalStatus() == AdminApprovalStatus.WAITING) {
+                throw new IllegalStateException("Your account is waiting for approval.");
+            }
+            if (user.getAdminApprovalStatus() == AdminApprovalStatus.REJECTED) {
+                throw new IllegalStateException("Your account has been rejected.");
+            }
+        }
 
         String token = jwtService.generateToken(
                 user.getEmail(),
@@ -119,7 +128,8 @@ public class AuthService {
                 user.getName(),
                 user.getEmail(),
                 user.getPhone(),
-                user.getRole());
+                user.getRole(),
+                user.getAdminApprovalStatus());
     }
 
     private String normalizeEmail(String email) {

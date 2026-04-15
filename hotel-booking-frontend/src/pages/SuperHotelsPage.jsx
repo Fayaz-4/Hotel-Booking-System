@@ -40,6 +40,19 @@ function SuperHotelsPage() {
     [],
   );
 
+  function renderAdminCell(hotel) {
+    if (!hotel?.adminUserId) {
+      return <span className="super-hotels-admin-empty">Unassigned</span>;
+    }
+
+    return (
+      <div className="super-hotels-admin-cell">
+        <strong>{hotel.adminName || `Admin #${hotel.adminUserId}`}</strong>
+        <span>{hotel.adminEmail || `ID: ${hotel.adminUserId}`}</span>
+      </div>
+    );
+  }
+
   async function refresh() {
     try {
       setLoading(true);
@@ -166,94 +179,18 @@ function SuperHotelsPage() {
   }
 
   return (
-    <div className="container py-4">
+    <div className="container py-4 super-hotels-page">
       <div className="section-heading">
         <h1 className="section-title">Manage Hotels</h1>
-        <p className="section-copy">Create, update, and delete hotels across the platform.</p>
       </div>
 
       {error && <div className="alert alert-danger">{error}</div>}
 
-      <div className="glass-card p-4 mb-4">
-        <h2 className="h5 mb-3">Create Hotel</h2>
-        <form onSubmit={handleCreate} className="row g-3">
-          <div className="col-md-4">
-            <label className="form-label">Name *</label>
-            <input
-              className="form-control"
-              value={createForm.name}
-              onChange={(e) => setCreateForm((s) => ({ ...s, name: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="form-label">City *</label>
-            <input
-              className="form-control"
-              value={createForm.city}
-              onChange={(e) => setCreateForm((s) => ({ ...s, city: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="col-md-5">
-            <label className="form-label">Address *</label>
-            <input
-              className="form-control"
-              value={createForm.address}
-              onChange={(e) => setCreateForm((s) => ({ ...s, address: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="col-md-4">
-            <label className="form-label">Base price</label>
-            <input
-              type="number"
-              className="form-control"
-              value={createForm.basePrice}
-              onChange={(e) => setCreateForm((s) => ({ ...s, basePrice: e.target.value }))}
-              min="0"
-              step="1"
-            />
-          </div>
-          <div className="col-md-4">
-            <label className="form-label">Rating</label>
-            <input
-              type="number"
-              className="form-control"
-              value={createForm.rating}
-              onChange={(e) => setCreateForm((s) => ({ ...s, rating: e.target.value }))}
-              min="0"
-              max="5"
-              step="0.1"
-            />
-          </div>
-          <div className="col-md-4 d-flex align-items-end">
-            <div className="form-check">
-              <input
-                id="create-active"
-                type="checkbox"
-                className="form-check-input"
-                checked={Boolean(createForm.isActive)}
-                onChange={(e) => setCreateForm((s) => ({ ...s, isActive: e.target.checked }))}
-              />
-              <label className="form-check-label" htmlFor="create-active">
-                Active
-              </label>
-            </div>
-          </div>
-          <div className="col-12">
-            <button className="btn hero-search-btn" type="submit" disabled={busyId === "create"}>
-              {busyId === "create" ? "Creating..." : "Create"}
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <div className="glass-card p-4">
-        <div className="d-flex justify-content-between align-items-center mb-3">
+      <div className="glass-card p-4 super-hotels-list-card">
+        <div className="d-flex justify-content-between align-items-center mb-3 super-hotels-toolbar">
           <h2 className="h5 mb-0">All Hotels</h2>
-          <div className="d-flex align-items-center gap-3">
-            <label className="form-check mb-0">
+          <div className="d-flex align-items-center gap-3 super-hotels-toolbar-actions">
+            <label className="form-check mb-0 super-hotels-filter">
               <input
                 type="checkbox"
                 className="form-check-input"
@@ -272,8 +209,8 @@ function SuperHotelsPage() {
         {!loading && hotels.length === 0 ? <p className="mb-0">No hotels found.</p> : null}
 
         {!loading && hotels.length > 0 ? (
-          <div className="table-responsive">
-            <table className="table table-dark table-striped align-middle">
+          <div className="table-responsive super-hotels-table-wrap">
+            <table className="table align-middle super-hotels-table">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -293,19 +230,19 @@ function SuperHotelsPage() {
                     <td>{hotel.city}</td>
                     <td>{hotel.isActive ? "Yes" : "No"}</td>
                     <td>{hotel.basePrice != null ? currency.format(Number(hotel.basePrice)) : "-"}</td>
-                    <td>{hotel.adminId ?? "-"}</td>
+                    <td>{renderAdminCell(hotel)}</td>
                     <td>
-                      <div className="d-flex gap-2">
+                      <div className="d-flex gap-2 super-hotels-actions">
                         <button
                           type="button"
-                          className="btn glass-button btn-sm"
+                          className="btn glass-button btn-sm super-hotels-edit-btn"
                           onClick={() => startEdit(hotel)}
                         >
                           Edit
                         </button>
                         <button
                           type="button"
-                          className="btn btn-outline-danger btn-sm"
+                          className="btn btn-sm super-hotels-delete-btn"
                           disabled={busyId === hotel.id}
                           onClick={() => handleDelete(hotel.id)}
                         >

@@ -86,14 +86,14 @@ function SuperHotelCategoriesPage() {
   }
 
   return (
-    <div>
-      <div className="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+    <div className="super-categories-page">
+      <div className="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4 super-categories-header">
         <div>
           <h1 className="h3 mb-1">Hotel categories</h1>
           <p className="text-secondary mb-0">Choose a category and assign hotels to control what users see on the home page.</p>
         </div>
-        <div className="d-flex gap-3 align-items-center flex-wrap">
-          <div className="form-check">
+        <div className="d-flex gap-3 align-items-center flex-wrap super-categories-controls">
+          <div className="form-check super-categories-filter">
             <input
               id="include-inactive"
               type="checkbox"
@@ -106,8 +106,7 @@ function SuperHotelCategoriesPage() {
             </label>
           </div>
           <input
-            className="form-control"
-            style={{ minWidth: 240 }}
+            className="form-control super-categories-search"
             placeholder="Search hotels..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -117,10 +116,10 @@ function SuperHotelCategoriesPage() {
 
       {error ? <div className="alert alert-danger">{error}</div> : null}
 
-      <div className="glass-card p-4">
+      <div className="glass-card p-4 super-categories-card">
         <div className="mb-3">
           <div className="category-pills-container mb-0">
-            <div className="category-pills">
+            <div className="category-pills super-categories-pills">
               {categories.map((category) => (
                 <button
                   key={category.categoryKey}
@@ -144,8 +143,8 @@ function SuperHotelCategoriesPage() {
         ) : null}
 
         {!loading && categories.length > 0 ? (
-          <div className="table-responsive">
-            <table className="table align-middle">
+          <div className="table-responsive super-categories-table-wrap">
+            <table className="table align-middle super-categories-table">
               <thead>
                 <tr>
                   <th style={{ width: 90 }}>In</th>
@@ -163,7 +162,7 @@ function SuperHotelCategoriesPage() {
                       <td>
                         <input
                           type="checkbox"
-                          className="form-check-input"
+                          className="form-check-input super-categories-checkbox"
                           checked={checked}
                           disabled={busyHotelId === hotel.id}
                           onChange={() => toggleHotel(hotel)}
@@ -171,12 +170,12 @@ function SuperHotelCategoriesPage() {
                         />
                       </td>
                       <td>
-                        <div className="fw-semibold">{hotel.name}</div>
+                        <div className="fw-semibold super-categories-hotel-name">{hotel.name}</div>
                         <div className="text-secondary small">#{hotel.id}</div>
                       </td>
                       <td>{hotel.city}</td>
                       <td>{hotel.isActive ? "Yes" : "No"}</td>
-                      <td className="text-secondary small">{(hotel.categories || []).join(", ") || "-"}</td>
+                      <td className="text-secondary small super-categories-listing">{(hotel.categories || []).join(", ") || "-"}</td>
                     </tr>
                   );
                 })}

@@ -37,6 +37,43 @@ function SuperDashboardPage() {
     loadStats();
   }, []);
 
+  const hotelMetrics = [
+    {
+      label: "Total active hotels",
+      value: Number(stats.totalHotels || 0),
+      icon: "bi-buildings",
+      tone: "blue",
+    },
+    {
+      label: "Manage inventory",
+      value: "Open hotels",
+      icon: "bi-box-arrow-up-right",
+      tone: "sunset",
+      action: () => navigate("/super/hotels"),
+    },
+  ];
+
+  const revenueMetrics = [
+    {
+      label: "Today",
+      value: loading ? "..." : currency.format(Number(stats.todayRevenue || 0)),
+      icon: "bi-currency-rupee",
+      tone: "orange",
+    },
+    {
+      label: "Last 7 days",
+      value: loading ? "..." : currency.format(Number(stats.weeklyRevenue || 0)),
+      icon: "bi-graph-up-arrow",
+      tone: "blue",
+    },
+    {
+      label: "Month-to-date",
+      value: loading ? "..." : currency.format(Number(stats.monthlyRevenue || 0)),
+      icon: "bi-wallet2",
+      tone: "violet",
+    },
+  ];
+
   return (
     <div className="container admin-dashboard-page">
       <div className="section-heading">
@@ -52,23 +89,24 @@ function SuperDashboardPage() {
             <h2>Hotels</h2>
             <p>Active hotels currently listed on the platform.</p>
           </div>
-          <div className="admin-metric-row">
-            <div>
-              <span>Total active hotels</span>
-              <strong>{Number(stats.totalHotels || 0)}</strong>
-            </div>
-            <div>
-              <span>Manage inventory</span>
-              <strong>
-                <button
-                  type="button"
-                  className="btn hero-search-btn btn-sm"
-                  onClick={() => navigate("/super/hotels")}
-                >
-                  Open hotels
-                </button>
-              </strong>
-            </div>
+          <div className="admin-highlight-grid admin-highlight-grid-two">
+            {hotelMetrics.map((metric) => (
+              <button
+                key={metric.label}
+                type="button"
+                className={`admin-highlight-card admin-highlight-${metric.tone} ${
+                  metric.action ? "admin-highlight-action" : "admin-highlight-static"
+                }`}
+                onClick={metric.action}
+                disabled={!metric.action}
+              >
+                <div className="admin-highlight-icon" aria-hidden="true">
+                  <i className={`bi ${metric.icon}`} />
+                </div>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -77,19 +115,16 @@ function SuperDashboardPage() {
             <h2>Platform Fee Revenue</h2>
             <p>Successful payments only.</p>
           </div>
-          <div className="admin-revenue-metrics">
-            <div>
-              <span>Today</span>
-              <strong>{loading ? "..." : currency.format(Number(stats.todayRevenue || 0))}</strong>
-            </div>
-            <div>
-              <span>Last 7 days</span>
-              <strong>{loading ? "..." : currency.format(Number(stats.weeklyRevenue || 0))}</strong>
-            </div>
-            <div>
-              <span>Month-to-date</span>
-              <strong>{loading ? "..." : currency.format(Number(stats.monthlyRevenue || 0))}</strong>
-            </div>
+          <div className="admin-highlight-grid">
+            {revenueMetrics.map((metric) => (
+              <div key={metric.label} className={`admin-highlight-card admin-highlight-${metric.tone}`}>
+                <div className="admin-highlight-icon" aria-hidden="true">
+                  <i className={`bi ${metric.icon}`} />
+                </div>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

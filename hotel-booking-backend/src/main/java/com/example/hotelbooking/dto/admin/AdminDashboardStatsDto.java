@@ -5,6 +5,7 @@ import java.util.List;
 
 public record AdminDashboardStatsDto(
         int totalRooms,
+        int bookingsToday,
         int bookedRooms,
         int availableRooms,
         BigDecimal revenueToday,

@@ -22,8 +22,6 @@ import com.example.hotelbooking.exception.UserNotFoundException;
 import com.example.hotelbooking.repository.UserRepository;
 import com.example.hotelbooking.service.AdminHotelService;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/admin/hotels")
 public class AdminHotelController {
@@ -75,6 +73,8 @@ public class AdminHotelController {
                 hotel.getAmenities(),
                 hotel.isActive(),
                 hotel.getAdmin() != null ? hotel.getAdmin().getId() : null,
+                hotel.getAdmin() != null ? hotel.getAdmin().getName() : null,
+                hotel.getAdmin() != null ? hotel.getAdmin().getEmail() : null,
                 categories);
     }
 

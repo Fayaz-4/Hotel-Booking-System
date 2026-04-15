@@ -9,6 +9,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.example.hotelbooking.entity.User;
+import com.example.hotelbooking.entity.AdminApprovalStatus;
+import com.example.hotelbooking.entity.Role;
 import com.example.hotelbooking.repository.UserRepository;
 
 @Service
@@ -28,6 +30,14 @@ public class CustomUserDetailsService implements UserDetailsService {
         return new org.springframework.security.core.userdetails.User(
                 user.getEmail(),
                 user.getPasswordHash(),
+                user.getRole() == Role.ADMIN
+                        ? user.getAdminApprovalStatus() == AdminApprovalStatus.APPROVED
+                        : true,
+                true,
+                true,
+                user.getRole() == Role.ADMIN
+                        ? user.getAdminApprovalStatus() == AdminApprovalStatus.APPROVED
+                        : true,
                 List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name())));
     }
 }

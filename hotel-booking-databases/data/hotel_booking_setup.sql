@@ -363,6 +363,11 @@ CALL create_index_if_missing(
 );
 CALL create_index_if_missing(
     'bookings',
+    'idx_bookings_hotel_created_at',
+    'CREATE INDEX idx_bookings_hotel_created_at ON bookings(hotel_id, created_at)'
+);
+CALL create_index_if_missing(
+    'bookings',
     'idx_bookings_room_id',
     'CREATE INDEX idx_bookings_room_id ON bookings(room_id)'
 );

@@ -36,6 +36,12 @@ function AdminSidebar() {
         >
           Rooms
         </Link>
+        <Link
+          to="/admin/bookings"
+          className={location.pathname.includes("bookings") ? "active" : ""}
+        >
+          Bookings
+        </Link>
       </nav>
     </div>
   );

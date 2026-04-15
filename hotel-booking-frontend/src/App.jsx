@@ -20,8 +20,10 @@ import AdminRegisterPage from "./pages/AdminRegisterPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import AdminHotelPage from "./pages/AdminHotelPage";
 import AdminRoomsPage from "./pages/AdminRoomsPage";
+import AdminBookingsPage from "./pages/AdminBookingsPage";
 import SuperRegisterPage from "./pages/SuperRegisterPage";
 import SuperDashboardPage from "./pages/SuperDashboardPage";
+import SuperAdminApprovalsPage from "./pages/SuperAdminApprovalsPage";
 import SuperHotelsPage from "./pages/SuperHotelsPage";
 import SuperHotelCategoriesPage from "./pages/SuperHotelCategoriesPage";
 import SuperLoginPage from "./pages/SuperLoginPage";
@@ -242,6 +244,16 @@ function App() {
               }
             />
             <Route
+              path="/admin/bookings"
+              element={
+                <AdminProtectedRoute>
+                  <AdminLayout>
+                    <AdminBookingsPage />
+                  </AdminLayout>
+                </AdminProtectedRoute>
+              }
+            />
+            <Route
               path="/super/dashboard"
               element={
                 <SuperProtectedRoute>
@@ -267,6 +279,16 @@ function App() {
                 <SuperProtectedRoute>
                   <SuperLayout>
                     <SuperHotelCategoriesPage />
+                  </SuperLayout>
+                </SuperProtectedRoute>
+              }
+            />
+            <Route
+              path="/super/admin-approvals"
+              element={
+                <SuperProtectedRoute>
+                  <SuperLayout>
+                    <SuperAdminApprovalsPage />
                   </SuperLayout>
                 </SuperProtectedRoute>
               }

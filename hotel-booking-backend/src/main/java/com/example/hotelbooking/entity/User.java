@@ -30,6 +30,10 @@ public class User {
     @Column(nullable = false, length = 20)
     private Role role = Role.USER;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "admin_approval_status", nullable = false, length = 20)
+    private AdminApprovalStatus adminApprovalStatus = AdminApprovalStatus.APPROVED;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -103,6 +107,14 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public AdminApprovalStatus getAdminApprovalStatus() {
+        return adminApprovalStatus;
+    }
+
+    public void setAdminApprovalStatus(AdminApprovalStatus adminApprovalStatus) {
+        this.adminApprovalStatus = adminApprovalStatus;
     }
 
     public Instant getCreatedAt() {

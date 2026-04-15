@@ -91,6 +91,8 @@ public class SuperAdminHotelController {
                 hotel.getAmenities(),
                 hotel.isActive(),
                 hotel.getAdmin() != null ? hotel.getAdmin().getId() : null,
+                hotel.getAdmin() != null ? hotel.getAdmin().getName() : null,
+                hotel.getAdmin() != null ? hotel.getAdmin().getEmail() : null,
                 categories);
     }
 

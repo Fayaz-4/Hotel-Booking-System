@@ -27,6 +27,9 @@ function SuperSidebar() {
         <Link to="/super/categories" className={location.pathname.includes("/super/categories") ? "active" : ""}>
           Categories
         </Link>
+        <Link to="/super/admin-approvals" className={location.pathname.includes("/super/admin-approvals") ? "active" : ""}>
+          Approvals
+        </Link>
       </nav>
     </div>
   );

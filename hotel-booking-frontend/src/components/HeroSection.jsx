@@ -72,7 +72,7 @@ function HeroSection({ onSearchHotels, hotelSearchState }) {
               </div>
             </div>
             <div className="col-lg-5">
-              <div className="search-card">
+              <div className="search-card hero-search-card">
                 <div className="mb-4">
                   <h2 className="h4 mb-2">Search hotels by city and dates</h2>
                 </div>

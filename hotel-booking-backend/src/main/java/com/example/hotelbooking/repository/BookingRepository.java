@@ -1,6 +1,7 @@
- package com.example.hotelbooking.repository;
+package com.example.hotelbooking.repository;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,6 +19,8 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
      * Get all bookings of a user ordered by newest first
      */
     List<Booking> findByUserIdOrderByCreatedAtDesc(Long userId);
+
+    List<Booking> findByHotelIdOrderByCreatedAtDesc(Long hotelId);
 
     /**
      * Detect overlapping bookings for the same room
@@ -47,5 +50,19 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             @Param("hotelId") Long hotelId,
             @Param("statuses") List<BookingStatus> statuses,
             @Param("today") LocalDate today
+    );
+
+    @Query("""
+        SELECT COUNT(b) FROM Booking b
+        WHERE b.hotel.id = :hotelId
+          AND b.status IN :statuses
+          AND b.createdAt >= :start
+          AND b.createdAt < :end
+    """)
+    long countBookingsCreatedInRange(
+            @Param("hotelId") Long hotelId,
+            @Param("statuses") List<BookingStatus> statuses,
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
     );
 }
